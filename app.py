@@ -13,7 +13,7 @@ or:
 import os
 
 from flask import Flask, render_template, jsonify
-from flask_migrate import Migrate
+#from flask_migrate import Migrate
 
 from config import get_config
 from models import db
@@ -26,7 +26,7 @@ def create_app(config_object=None):
 
     # --- Extensions ------------------------------------------------------
     db.init_app(app)
-    Migrate(app, db)
+    #Migrate(app, db)
 
     # --- Blueprints --------------------------------------------------------
     app.register_blueprint(products_bp)
