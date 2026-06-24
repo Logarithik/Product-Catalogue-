@@ -1,7 +1,7 @@
 Flask==3.0.3
 Flask-SQLAlchemy==3.1.1
-Flask-Migrate==4.
-SQLAlchemy==2.0.41
+Flask-Migrate>=4.1.0
+SQLAlchemy>=2.0.41
 psycopg[binary]
 Faker==25.2.0
 python-dotenv==1.0.1
