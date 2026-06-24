@@ -1,0 +1,14 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#FDEAF4"/>
+  <circle cx="350" cy="50" r="58" fill="#FAD3E8"/>
+  <circle cx="35" cy="250" r="50" fill="#FAD3E8"/>
+  <!-- perfume bottle -->
+  <rect x="172" y="100" width="20" height="22" rx="3" fill="#C72A7E"/>
+  <rect x="160" y="118" width="44" height="16" rx="6" fill="#E85FA8"/>
+  <path d="M155 134 h54 a10 10 0 0 1 10 10 v70 a10 10 0 0 1 -10 10 h-54 a10 10 0 0 1 -10 -10 v-70 a10 10 0 0 1 10 -10 Z"
+        fill="#F8C3DF"/>
+  <rect x="155" y="160" width="74" height="30" fill="#C72A7E" opacity="0.8"/>
+  <circle cx="240" cy="90" r="6" fill="#F2A6CC"/>
+  <circle cx="255" cy="105" r="4" fill="#F2A6CC"/>
+  <circle cx="130" cy="95" r="5" fill="#F2A6CC"/>
+</svg>

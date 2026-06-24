@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Checkout — ProductHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <div id="headerMount"></div>
+
+  <div class="page-header">
+    <div class="page-header__inner">
+      <h1 class="page-header__title">Checkout</h1>
+      <a href="/static/cart.html" class="page-header__back">← Back to Cart</a>
+    </div>
+  </div>
+
+  <!-- Step indicator -->
+  <div style="max-width:900px;margin:0 auto;padding:16px 20px 0">
+    <div class="checkout-steps">
+      <div class="step step--done" id="step1">
+        <div class="step__num">✓</div>
+        <span>Cart</span>
+      </div>
+      <div class="step__line step__line--done"></div>
+      <div class="step step--active" id="step2">
+        <div class="step__num">2</div>
+        <span>Delivery</span>
+      </div>
+      <div class="step__line" id="line23"></div>
+      <div class="step" id="step3">
+        <div class="step__num">3</div>
+        <span>Payment</span>
+      </div>
+      <div class="step__line" id="line34"></div>
+      <div class="step" id="step4">
+        <div class="step__num">4</div>
+        <span>Confirm</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main checkout layout -->
+  <div class="checkout-wrap">
+    <!-- Left: forms -->
+    <div id="formArea">
+
+      <!-- Delivery form -->
+      <div class="checkout-panel" id="deliveryPanel">
+        <h2 class="checkout-panel__title">📦 Delivery Address</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="firstName">First Name *</label>
+            <input class="form-input" id="firstName" type="text" placeholder="John" autocomplete="given-name"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lastName">Last Name *</label>
+            <input class="form-input" id="lastName" type="text" placeholder="Smith" autocomplete="family-name"/>
+          </div>
+          <div class="form-field form-field--full">
+            <label class="form-label" for="email">Email Address *</label>
+            <input class="form-input" id="email" type="email" placeholder="john@example.com" autocomplete="email"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="phone">Phone *</label>
+            <input class="form-input" id="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="pincode">Pincode / ZIP *</label>
+            <input class="form-input" id="pincode" type="text" placeholder="560001" autocomplete="postal-code"/>
+          </div>
+          <div class="form-field form-field--full">
+            <label class="form-label" for="address">Street Address *</label>
+            <input class="form-input" id="address" type="text" placeholder="123 Main Street, Apt 4B" autocomplete="street-address"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="city">City *</label>
+            <input class="form-input" id="city" type="text" placeholder="Mumbai" autocomplete="address-level2"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="state">State</label>
+            <input class="form-input" id="state" type="text" placeholder="Maharashtra" autocomplete="address-level1"/>
+          </div>
+          <div class="form-field form-field--full">
+            <label class="form-label" for="deliveryType">Delivery Preference</label>
+            <select class="form-select" id="deliveryType">
+              <option value="standard">Standard Delivery (3–5 days) — FREE</option>
+              <option value="express">Express Delivery (1–2 days) — $4.99</option>
+              <option value="same">Same-Day Delivery — $9.99</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-place-order" id="continueToPayment" style="background:var(--blue)">
+          Continue to Payment →
+        </button>
+      </div>
+
+      <!-- Payment form (hidden initially) -->
+      <div class="checkout-panel" id="paymentPanel" style="display:none;margin-top:16px">
+        <h2 class="checkout-panel__title">💳 Payment Details</h2>
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+          <button class="pay-method pay-method--active" data-method="card" style="padding:8px 16px;border:2px solid var(--blue);border-radius:6px;background:var(--blue-soft);font-weight:600;font-size:13px;cursor:pointer">💳 Card</button>
+          <button class="pay-method" data-method="upi"  style="padding:8px 16px;border:2px solid var(--line);border-radius:6px;background:#fff;font-weight:600;font-size:13px;cursor:pointer">📱 UPI</button>
+          <button class="pay-method" data-method="cod"  style="padding:8px 16px;border:2px solid var(--line);border-radius:6px;background:#fff;font-weight:600;font-size:13px;cursor:pointer">💵 Cash on Delivery</button>
+        </div>
+
+        <!-- Card fields -->
+        <div id="cardFields" class="form-grid">
+          <div class="form-field form-field--full">
+            <label class="form-label">Card Number *</label>
+            <input class="form-input" id="cardNumber" type="text" placeholder="4242 4242 4242 4242" maxlength="19"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Expiry *</label>
+            <input class="form-input" id="cardExpiry" type="text" placeholder="MM/YY" maxlength="5"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">CVV *</label>
+            <input class="form-input" id="cardCvv" type="password" placeholder="•••" maxlength="4"/>
+          </div>
+          <div class="form-field form-field--full">
+            <label class="form-label">Name on Card *</label>
+            <input class="form-input" id="cardName" type="text" placeholder="John Smith"/>
+          </div>
+        </div>
+        <!-- UPI field -->
+        <div id="upiFields" style="display:none">
+          <div class="form-field">
+            <label class="form-label">UPI ID *</label>
+            <input class="form-input" id="upiId" type="text" placeholder="yourname@upi"/>
+          </div>
+        </div>
+        <!-- COD notice -->
+        <div id="codFields" style="display:none;background:#FFF8E1;border-radius:8px;padding:14px;font-size:14px;color:#E65100">
+          ℹ️ Cash on delivery available. Please keep exact change ready at the time of delivery.
+        </div>
+
+        <button class="btn-place-order" id="placeOrderBtn">🎉 Place Order</button>
+        <div class="secure-badge" style="margin-top:10px">🔒 256-bit SSL encrypted & secure</div>
+      </div>
+
+    </div>
+
+    <!-- Right: order summary -->
+    <div>
+      <div class="order-summary" id="coSummary">
+        <div class="order-summary__title">Order Summary</div>
+        <div id="coItems"></div>
+        <div style="border-top:1px solid var(--line-light);margin-top:10px;padding-top:12px">
+          <div class="order-summary__row">
+            <span>Subtotal</span><span id="coSubtotal">$0.00</span>
+          </div>
+          <div class="order-summary__row">
+            <span>Discount (12%)</span>
+            <span class="order-summary__savings" id="coDiscount">-$0.00</span>
+          </div>
+          <div class="order-summary__row">
+            <span>Delivery</span><span id="coDelivery" style="color:var(--green);font-weight:600">FREE</span>
+          </div>
+          <div class="order-summary__row order-summary__row--total">
+            <span>Total</span><span id="coTotal">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success overlay (hidden) -->
+  <div id="successOverlay" style="display:none;position:fixed;inset:0;background:rgba(255,255,255,0.97);z-index:999;overflow-y:auto">
+    <div style="max-width:560px;margin:60px auto;padding:20px">
+      <div class="checkout-panel order-success">
+        <div class="order-success__icon">🎉</div>
+        <h2 class="order-success__title">Demo Order Successfully Placed!</h2>
+        <p class="order-success__id" id="successOrderId"></p>
+        <div style="background:#F0FFF4;border:1.5px solid #C6F6D5;border-radius:8px;padding:14px;font-size:14px;margin:16px 0;text-align:left">
+          <div style="font-weight:700;margin-bottom:8px;color:var(--green)">✓ Order Confirmed</div>
+          <div id="successDeliveryInfo" style="color:#444;line-height:1.7"></div>
+        </div>
+        <a href="/" class="order-success__link">Continue Shopping</a>
+        <a href="/static/cart.html" class="order-success__link" style="background:var(--bg-page);color:var(--ink);border:1.5px solid var(--line)">View Cart</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer"><p>ProductHub · Demo Checkout — No real payments processed</p></footer>
+
+  <script src="/static/catalog.js"></script>
+  <script src="/static/checkout.js"></script>
+</body>
+</html>

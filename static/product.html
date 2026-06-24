@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Product — ProductHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+  <div id="headerMount"></div>
+
+  <!-- Breadcrumb -->
+  <div class="page-header">
+    <div class="page-header__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb__link">Home</a>
+        <span class="breadcrumb__sep">›</span>
+        <span id="bcCategoryLink" class="breadcrumb__link" tabindex="0" role="button"></span>
+        <span class="breadcrumb__sep">›</span>
+        <span id="bcName" class="breadcrumb__current"></span>
+      </nav>
+      <button class="page-header__back" onclick="window.history.back()">
+        ← Back to catalog
+      </button>
+    </div>
+  </div>
+
+  <!-- Product detail -->
+  <div class="pd-wrap">
+    <div class="pd-grid">
+
+      <!-- LEFT: Gallery -->
+      <div class="pd-gallery">
+        <div class="pd-gallery__main" id="mainImgWrap">
+          <img id="mainImg" alt="Product image" src=""/>
+        </div>
+        <div class="pd-gallery__thumbs" id="thumbs"></div>
+      </div>
+
+      <!-- RIGHT: Info panel -->
+      <div class="pd-info">
+        <span id="pdBadge" class="product-card__badge"></span>
+        <h1 id="pdTitle" class="pd-info__title"></h1>
+
+        <div class="pd-info__rating-row">
+          <span id="pdStars" class="pd-info__stars"></span>
+          <span class="pd-info__rating-score" id="pdRatingScore"></span>
+          <span class="pd-info__rating-count" id="pdReviewCount"></span>
+          <span class="pd-info__verified">✓ ProductHub Assured</span>
+        </div>
+
+        <div class="pd-info__price-row">
+          <span id="pdPrice" class="pd-info__price"></span>
+          <span id="pdMRP" class="pd-info__mrp"></span>
+          <span id="pdDiscount" class="pd-info__discount"></span>
+        </div>
+        <div class="pd-info__stock">In Stock &amp; Ready to Ship</div>
+
+        <!-- Quantity -->
+        <div class="pd-info__qty-row">
+          <span class="pd-info__qty-label">Qty:</span>
+          <div class="qty-ctrl">
+            <button class="qty-btn" id="qtyMinus">−</button>
+            <span id="qtyVal">1</span>
+            <button class="qty-btn" id="qtyPlus">+</button>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="pd-info__cta">
+          <button class="btn-cart" id="addToCartBtn">🛒 Add to Cart</button>
+          <button class="btn-buy"  id="buyNowBtn">⚡ Buy Now</button>
+        </div>
+        <button class="pd-info__wish-btn" id="pdWishBtn">♡ Add to Wishlist</button>
+
+        <!-- Delivery info -->
+        <div class="pd-info__delivery">
+          <div class="pd-info__delivery-row">
+            <span class="pd-info__delivery-icon">🚚</span>
+            <span class="pd-info__delivery-text"><b>Free delivery</b> on orders over $50</span>
+          </div>
+          <div class="pd-info__delivery-row">
+            <span class="pd-info__delivery-icon">↩️</span>
+            <span class="pd-info__delivery-text">7-day easy returns. <b>No questions asked.</b></span>
+          </div>
+          <div class="pd-info__delivery-row">
+            <span class="pd-info__delivery-icon">🛡️</span>
+            <span class="pd-info__delivery-text"><b>2-year warranty</b> included</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="pd-desc">
+      <h2 class="pd-desc__title">Product Description</h2>
+      <p id="pdDesc" class="pd-desc__text"></p>
+      <p style="font-size:12px;color:var(--ink-faint);margin-top:10px" id="pdDate"></p>
+    </div>
+
+    <!-- Specs -->
+    <div class="pd-specs">
+      <h2 class="pd-desc__title" style="margin-bottom:0">Specifications</h2>
+      <div class="specs-grid" id="specsGrid"></div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="pd-reviews">
+      <h2 class="pd-reviews__title">Customer Reviews</h2>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <!-- Similar products -->
+  <div class="pd-row-section" id="similarSection">
+    <div class="pd-row-section__title">Similar Products</div>
+    <div class="pd-product-row" id="similarRow"></div>
+  </div>
+
+  <!-- Related products -->
+  <div class="pd-row-section" id="relatedSection" style="margin-bottom:40px">
+    <div class="pd-row-section__title">You May Also Like</div>
+    <div class="pd-product-row" id="relatedRow"></div>
+  </div>
+
+  <footer class="site-footer">
+    <p>ProductHub · Flask + PostgreSQL · Cursor-based keyset pagination · No OFFSET</p>
+  </footer>
+
+  <script src="/static/catalog.js"></script>
+  <script src="/static/product.js"></script>
+</body>
+</html>

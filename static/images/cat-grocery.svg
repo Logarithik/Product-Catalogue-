@@ -1,0 +1,13 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#EAF7E6"/>
+  <circle cx="350" cy="55" r="58" fill="#D4EFCB"/>
+  <circle cx="35" cy="250" r="48" fill="#D4EFCB"/>
+  <!-- grocery bag -->
+  <path d="M140 130 h120 l-12 100 h-96 Z" fill="#4F8A1F"/>
+  <path d="M158 130 v-20 a42 42 0 0 1 84 0 v20" fill="none" stroke="#386418" stroke-width="8" stroke-linecap="round"/>
+  <!-- produce peeking out -->
+  <circle cx="175" cy="120" r="16" fill="#E1453F"/>
+  <circle cx="205" cy="112" r="14" fill="#F2A33C"/>
+  <circle cx="232" cy="122" r="15" fill="#E1453F"/>
+  <path d="M175 104 q4 -8 10 -6" stroke="#386418" stroke-width="3" fill="none"/>
+</svg>

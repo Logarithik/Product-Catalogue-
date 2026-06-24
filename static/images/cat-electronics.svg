@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#EAF1FF"/>
+  <circle cx="320" cy="50" r="70" fill="#DCE8FF"/>
+  <circle cx="40" cy="260" r="50" fill="#DCE8FF"/>
+  <!-- headphones -->
+  <path d="M120 175 a80 80 0 0 1 160 0" fill="none" stroke="#2057C9" stroke-width="10" stroke-linecap="round"/>
+  <rect x="104" y="170" width="34" height="56" rx="14" fill="#2057C9"/>
+  <rect x="262" y="170" width="34" height="56" rx="14" fill="#2057C9"/>
+  <rect x="115" y="186" width="12" height="28" rx="6" fill="#9DC0FF"/>
+  <rect x="273" y="186" width="12" height="28" rx="6" fill="#9DC0FF"/>
+  <!-- floating device -->
+  <rect x="170" y="118" width="60" height="100" rx="10" fill="#1F2430"/>
+  <rect x="178" y="128" width="44" height="68" rx="4" fill="#5B8DEF"/>
+  <circle cx="200" cy="206" r="4" fill="#9DC0FF"/>
+</svg>

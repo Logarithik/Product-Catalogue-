@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>ProductHub — Browse 200,000 Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="/" class="brand" aria-label="ProductHub home">
+        <span class="brand__logo-icon" aria-hidden="true">🛍️</span>
+        <div>
+          <div class="brand__name">ProductHub</div>
+          <div class="brand__tagline">Browse 200,000 Products Instantly</div>
+        </div>
+      </a>
+      <div class="header-search">
+        <svg class="header-search__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" class="header-search__input" placeholder="Search products on this page…" autocomplete="off" aria-label="Search products on this page"/>
+      </div>
+      <div class="header-controls">
+        <div class="ctrl-group">
+          <label class="ctrl-group__label" for="categorySelect">Category</label>
+          <select id="categorySelect" class="ctrl-group__select">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-group__label" for="limitSelect">Show</label>
+          <select id="limitSelect" class="ctrl-group__select">
+            <option value="12">12 / page</option>
+            <option value="20" selected>20 / page</option>
+            <option value="40">40 / page</option>
+            <option value="60">60 / page</option>
+          </select>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="/static/cart.html" class="header-btn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cartBadge" class="cart-badge" style="display:none">0</span>
+          <span>Cart</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category pills nav -->
+  <nav class="cat-nav" aria-label="Category filter">
+    <div class="cat-nav__inner">
+      <button class="cat-pill cat-pill--active" data-cat="">All</button>
+    </div>
+  </nav>
+
+  <!-- Status bar -->
+  <div class="status-bar">
+    <div class="status-bar__inner">
+      <div class="status-bar__left">
+        <span class="stat-badge">200,000+ products</span>
+        <span id="statusText" class="status-bar__text">Loading products…</span>
+      </div>
+      <div class="status-bar__right">
+        <span id="pagePill" class="page-label">Page 1</span>
+        <span id="loadingSpinner" class="spinner" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catalog -->
+  <main class="catalog">
+    <div id="errorBanner" class="error-banner hidden" role="alert">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="errorMsg">Something went wrong.</span>
+      <button class="error-banner__retry" onclick="retryLoad()">Retry</button>
+    </div>
+    <div id="productGrid" class="product-grid" aria-live="polite"></div>
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-state__icon" aria-hidden="true">📭</div>
+      <h2 class="empty-state__title">No products found</h2>
+      <p id="emptyMsg" class="empty-state__subtitle">Try a different category or clear your search.</p>
+    </div>
+  </main>
+
+  <!-- Pagination -->
+  <nav class="pagination" aria-label="Page navigation">
+    <button id="prevBtn" class="pagination__btn" disabled>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      Previous
+    </button>
+    <span id="pageIndicator" class="pagination__label">Page 1</span>
+    <button id="nextBtn" class="pagination__btn pagination__btn--primary" disabled>
+      Next
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </nav>
+
+  <footer class="site-footer">
+    <p>ProductHub · Flask + PostgreSQL · Cursor-based keyset pagination · No OFFSET</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='catalog.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

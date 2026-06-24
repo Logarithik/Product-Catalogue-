@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Cart — ProductHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <div id="headerMount"></div>
+
+  <div class="page-header">
+    <div class="page-header__inner">
+      <h1 class="page-header__title">Shopping Cart</h1>
+      <a href="/" class="page-header__back">← Continue Shopping</a>
+    </div>
+  </div>
+
+  <div class="cart-wrap">
+    <!-- Cart items -->
+    <div>
+      <div class="cart-panel" id="cartPanel">
+        <div class="cart-panel__header">
+          <span class="cart-panel__title">My Cart</span>
+          <span class="cart-panel__count" id="cartCount"></span>
+        </div>
+        <div id="cartItems"></div>
+      </div>
+    </div>
+
+    <!-- Order summary -->
+    <div class="order-summary" id="orderSummaryPanel">
+      <div class="order-summary__title">Price Details</div>
+      <div class="order-summary__row">
+        <span>Price (<span id="sumItems">0</span> items)</span>
+        <span id="sumSubtotal">$0.00</span>
+      </div>
+      <div class="order-summary__row">
+        <span>Discount</span>
+        <span class="order-summary__savings" id="sumDiscount">-$0.00</span>
+      </div>
+      <div class="order-summary__row">
+        <span>Delivery</span>
+        <span id="sumDelivery" style="color:var(--green);font-weight:600">FREE</span>
+      </div>
+      <div class="order-summary__row order-summary__row--total">
+        <span>Total Amount</span>
+        <span id="sumTotal">$0.00</span>
+      </div>
+      <div class="order-summary__savings" id="sumSavings" style="margin-top:6px;text-align:right"></div>
+      <button class="btn-checkout" id="checkoutBtn">Place Order</button>
+      <div class="secure-badge">🔒 Safe and Secure Payments</div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>ProductHub · Flask + PostgreSQL · Cursor-based keyset pagination · No OFFSET</p>
+  </footer>
+
+  <script src="/static/catalog.js"></script>
+  <script src="/static/cart.js"></script>
+</body>
+</html>

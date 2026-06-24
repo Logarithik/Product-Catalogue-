@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#F1ECFB"/>
+  <circle cx="350" cy="40" r="60" fill="#E5DBF7"/>
+  <circle cx="30" cy="270" r="46" fill="#E5DBF7"/>
+  <!-- stack of books -->
+  <rect x="110" y="195" width="180" height="20" rx="3" fill="#6B3FCF"/>
+  <rect x="125" y="172" width="150" height="20" rx="3" fill="#8A5FE0"/>
+  <rect x="105" y="149" width="160" height="20" rx="3" fill="#6B3FCF"/>
+  <!-- open book on top -->
+  <path d="M140 148 L200 132 L200 95 L140 111 Z" fill="#F8F5FF"/>
+  <path d="M260 148 L200 132 L200 95 L260 111 Z" fill="#F8F5FF"/>
+  <path d="M140 148 L200 132 L200 95 L140 111 Z" fill="none" stroke="#6B3FCF" stroke-width="3"/>
+  <path d="M260 148 L200 132 L200 95 L260 111 Z" fill="none" stroke="#6B3FCF" stroke-width="3"/>
+  <line x1="200" y1="95" x2="200" y2="132" stroke="#6B3FCF" stroke-width="3"/>
+  <line x1="152" y1="113" x2="190" y2="103" stroke="#C9B6F2" stroke-width="3"/>
+  <line x1="248" y1="113" x2="210" y2="103" stroke="#C9B6F2" stroke-width="3"/>
+</svg>

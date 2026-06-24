@@ -1,0 +1,11 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#FFE9F1"/>
+  <circle cx="40" cy="50" r="56" fill="#FFD7E6"/>
+  <circle cx="355" cy="250" r="64" fill="#FFD7E6"/>
+  <!-- t-shirt -->
+  <path d="M150 95 L150 75 L175 60 L225 60 L250 75 L250 95 L275 110 L255 145 L235 132 L235 225 L165 225 L165 132 L145 145 L125 110 Z"
+        fill="#D43873"/>
+  <path d="M175 60 Q200 90 225 60" fill="none" stroke="#A82856" stroke-width="5"/>
+  <path d="M150 95 L150 75 L175 60 L225 60 L250 75 L250 95 L275 110 L255 145 L235 132 L235 225 L165 225 L165 132 L145 145 L125 110 Z"
+        fill="none" stroke="#A82856" stroke-width="3"/>
+</svg>

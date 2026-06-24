@@ -1,0 +1,13 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#E8F8EF"/>
+  <circle cx="50" cy="55" r="56" fill="#D2F0DF"/>
+  <circle cx="350" cy="245" r="60" fill="#D2F0DF"/>
+  <!-- soccer ball -->
+  <circle cx="200" cy="150" r="68" fill="#FFFFFF" stroke="#1C9C6B" stroke-width="4"/>
+  <polygon points="200,108 224,126 215,154 185,154 176,126" fill="#1C9C6B"/>
+  <path d="M200 108 L200 82" stroke="#1C9C6B" stroke-width="4"/>
+  <path d="M224 126 L246 112" stroke="#1C9C6B" stroke-width="4"/>
+  <path d="M215 154 L228 180" stroke="#1C9C6B" stroke-width="4"/>
+  <path d="M185 154 L172 180" stroke="#1C9C6B" stroke-width="4"/>
+  <path d="M176 126 L154 112" stroke="#1C9C6B" stroke-width="4"/>
+</svg>
